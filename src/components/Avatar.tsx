@@ -7,13 +7,19 @@ interface AvatarProps {
 
 const Avatar = ({size}: AvatarProps) => {
 
-    const {user, changeAvatar} = useContext(SmitterContext);
+    const {user, changeAvatar, changeName} = useContext(SmitterContext);
 
     return ( 
         <img
          onClick={() => {
             const newUrl = prompt("Enter new avatar URL");
             changeAvatar(newUrl);
+         }}
+
+         onContextMenu={(e) => {
+            e.preventDefault();
+            const newName = prompt("Enter new Name");
+            changeName(newName);
          }}
          className={`user-avatar ${size ?? ''}`}
          src={user.avatar}

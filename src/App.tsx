@@ -1,7 +1,7 @@
 import { useState } from "react";
 import Navigation from "./components/Navigation.tsx";
 import Body from "./components/Body.tsx";
-import type { User, Stats } from "./utils/types.ts";
+import type { User, Stats, StatsType } from "./utils/types.ts";
 import {SmitterContext} from "./utils/context.ts";
 import './App.css'
 
@@ -21,9 +21,18 @@ function App() {
   setUser((prevUser) => ({...prevUser, avatar: url || prevUser.avatar}))
  }
 
+ const changeName = (name: string | null) => {
+  setUser((prevState) => ({...prevState, name: name || prevState.name}));
+ };
+
+ const changeStats = (statsType: StatsType, sum: number) => {
+  const res:number = stats[statsType] + sum;
+  setStats((prevState) => ({...prevState, [statsType]: res < 0 ? 0 : res}));
+ }
+
   return (
    <div className="app">
-    <SmitterContext value={{user,stats,changeAvatar}}>
+    <SmitterContext value={{user,stats,changeAvatar,changeName,changeStats}}>
     <Navigation/>
     <Body/>
    </SmitterContext>

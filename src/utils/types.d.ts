@@ -12,4 +12,8 @@ export interface SmitterContextValue {
     user: User;
     stats: Stats;
     changeAvatar: (url: string | null) => void;
+    changeName: (name: string | null) => void;
+    changeStats: (statsType: StatsType, sum: number) => void;
 }
+
+export type StatsType = keyof Stats;
